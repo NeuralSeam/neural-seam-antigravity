@@ -152,6 +152,7 @@ All 11 commands were checked the same way in the same session, and all 11 expand
 | MCP registration | `mcp_config.json` | `neural-seam-runtime` via `neural-seam serve --project-from-cwd`. The server resolves the project from the working directory, so **one** registration serves every project. |
 | Commands | `skills/ns-*/SKILL.md` | The 11 commands listed above. |
 | Project rule | `rules/neural-seam.md` | Where project truth comes from, that generation is started by you, and that the signed manifest and your credentials are not hand edited. |
+| Session rule | `rules/neural-seam-session.md` | At the start of a session, the agent asks the runtime for the state of this directory and acts on it. Importing a project runs only after you say yes. |
 | Lifecycle hooks | `hooks.json` | `PreInvocation` and `Stop`, each calling `neural-seam hook <event>` with an explicit 5 second timeout. See [Hooks](#hooks). |
 
 ## Hooks
@@ -160,7 +161,7 @@ All 11 commands were checked the same way in the same session, and all 11 expand
 
 | Event | Command | What it is for |
 | --- | --- | --- |
-| `PreInvocation` | `neural-seam hook session-start-once` | Stands in for the session open event, which this host does not have. `PreInvocation` fires on **every** model invocation, so the runtime claims the session atomically: the first invocation runs the probe, the rest are no ops. Without a session id in the payload, nothing runs. |
+| `PreInvocation` | `neural-seam hook session-start-once --host agy` | Stands in for the session open event, which this host does not have. `PreInvocation` fires on **every** model invocation, so the runtime claims the session atomically: the first invocation sets up the Antigravity files of the project's harness when they are missing or out of date and reports the outcome, the rest are no ops. A project already set up is not written to. Without a session id in the payload, nothing runs. |
 | `Stop` | `neural-seam hook stop` | Queue heuristic for the work loop. |
 
 Both redirect the runtime's output to stderr (`1>&2`): both events read stdout as JSON, and the

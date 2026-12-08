@@ -4,7 +4,7 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "neural-seam hook session-start-once 1>&2",
+        "command": "neural-seam hook session-start-once --host agy 1>&2",
         "timeout": 5
       }
     ],

@@ -10,6 +10,21 @@ Notable changes to the Neural Seam bundle for the Antigravity CLI. Format based 
 To update an installed bundle: `agy plugin uninstall neural-seam`, then install again from the
 repository URL.
 
+## [0.8.0] - 2026-12-08
+
+### Added
+
+- **Opening a session sets up the project's harness for Antigravity.** The `PreInvocation` hook now
+  runs `neural-seam hook session-start-once --host agy`. On the first invocation of a session, in a
+  directory bound to a Neural Seam project, the runtime writes the Antigravity files of the
+  project's harness when they are missing or out of date; a project that is already set up is not
+  written to. The outcome is reported on stderr, as before. Any failure leaves the session as it
+  was. This needs a `neural-seam` runtime that knows `--host`; an older runtime ignores the flag.
+- **A session rule, `rules/neural-seam-session.md`.** This host gives the hook no way to talk to the
+  agent, so the rule has the agent ask the runtime (`ensure_harness`) for the state of the directory
+  early in the session and act on it: in a directory with existing code and no project it explains
+  what `neural-seam import` does and asks you first, and it never runs the import without your yes.
+
 ## [0.7.1] - 2026-10-20
 
 ### Changed
